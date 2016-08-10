@@ -104,6 +104,11 @@ pom.xml 을 열어서  "build" 항목 아래에 다음과 같이 dependency 설�
 	    <artifactId>commons-logging</artifactId>
 	    <version>1.1.3</version>
 	</dependency>
+	<dependency>
+	    <groupId>commons-lang</groupId>
+	    <artifactId>commons-lang</artifactId>
+	    <version>2.3</version>
+	</dependency>
 </dependencies>
 ```
 

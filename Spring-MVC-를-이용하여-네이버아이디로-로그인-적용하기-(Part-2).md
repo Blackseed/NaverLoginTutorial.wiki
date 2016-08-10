@@ -46,7 +46,7 @@ Spring Framework을 이용하여 작성된 간단한 웹사이트 예제에 네�
 
 github의 다음의 경로에서 샘플프로젝트를 다운로드 (또는 복제)
 
-![fig. 1](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_101.png)
+![fig. 1](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_101.png)
 
 ```
 git clone https://github.com/Blackseed/NaverLoginTutorial
@@ -58,34 +58,34 @@ File > Import 선택 <br>
 "Select" 대화상자에서 "Existing Maven Project" 선택<br>
 "Root Directory" 항목에서 앞서 다운로드 받은 샘플프로젝트의 경로를 선택<br>
 
-![fig. 2](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_102.png)
+![fig. 2](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_102.png)
 
-![fig. 3](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_103.png)
+![fig. 3](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_103.png)
 
 
 Project Property > Java Build Path > Source 선택 <br>
 Source folder를 /src/main/java로 설정 <br>
 
-![fig. 4](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_104.png)
+![fig. 4](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_104.png)
 
 Project Property > Java Build Path > Libraries 선택 <br>
 Add Library > Server Runtime > Apache Tomcat 선택 <br>
 
-![fig. 5](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_105.png)
+![fig. 5](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_105.png)
 
-![fig. 6](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_106.png)
+![fig. 6](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_106.png)
 
 Eclipse의 server 탭에서 New > Server
 
-![fig. 7](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_014.jpg)
+![fig. 7](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_014.jpg)
 
 Tomcat 설정 추가
 
-![fig. 8](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_015.jpg)
+![fig. 8](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_015.jpg)
 
 앞서 생성한 프로젝트를 선택하여 서버 설정으로 추가
 
-![fig. 9](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_016.jpg)
+![fig. 9](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_016.jpg)
 
 
 ### Step 2. 로컬 개발환경에 Mysql 설치 및 데이터베이스 설정
@@ -156,19 +156,19 @@ mysql> desc USERS;
 8 rows in set (0.00 sec)
 ```
 
-![fig. 10](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_107.png)
+![fig. 10](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_107.png)
 
 ### Step 4. 샘플 프로젝트 구동하기
 
 앞서 추가한 Server 설정을 선택하여 Start 수행
 
-![fig. 11](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_018.jpg)
+![fig. 11](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_018.jpg)
 
 브라우저를 띄워서 정상적으로 서버가 구동되는지 확인
 
 http://127.0.0.1:8080/NaverLoginTutorial/login
 
-![fig. 12](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_109.png)
+![fig. 12](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_109.png)
 
 ### Step 5. 샘플 프로젝트 구조 
 
@@ -380,7 +380,7 @@ mysql> desc SNS_INFO;
 
 ```
 
-![fig. 13](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_108.png)
+![fig. 13](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_108.png)
 
 
 ## 로그인에 네이버 아이디로 로그인 적용
@@ -420,7 +420,7 @@ mysql> desc SNS_INFO;
 </div>
 ```
 
-![fig. 14](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_110.png)
+![fig. 14](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_110.png)
 
 
 
@@ -508,7 +508,7 @@ mysql> desc SNS_INFO;
 
 ```
 
-![fig. 15](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_111.png)
+![fig. 15](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_111.png)
 
 
 
@@ -521,7 +521,7 @@ mysql> desc SNS_INFO;
 
 네이버 아이디로 로그인이 완료되었지만 연동한 계정이 없는 경우 다음과 같이 회원 가입페이지로 이동이 가능
 
-![fig. 16](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_112.png)
+![fig. 16](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_112.png)
 
 
 **NaverLoginTutorial.java**

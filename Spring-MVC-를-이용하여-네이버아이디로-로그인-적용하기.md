@@ -46,29 +46,29 @@ Eclipse 설치 폴더로 이동하여 Eclipse 실행<br>
 Window > Perspective > Open Perspective > Other > Java EE 선택<br>
 File > New > Dynamic Web Project 를 선택하여 프로젝트 생성
 
-![fig. 1](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_001.jpg)
+![fig. 1](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_001.jpg)
 
 ### Step 2. Target Runtime 설정
 
 Project name 및 runtime 을 설정하고 프로젝트 생성
 
-![fig. 2](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_002.jpg)
+![fig. 2](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_002.jpg)
 
 ### Step 3. 프로젝트 속성을 Maven 프로젝트로 전환
 
 Window > Perspective > Open Perspective > Other > Java 선택하여 perspective 변경<br>
 Project Explorer 에서 Project를 선택 후 우클릭 > Configure > Convert to Maven Project
 
-![fig. 3](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_003.jpg)
+![fig. 3](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_003.jpg)
 
-![fig. 4](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_004.jpg)
+![fig. 4](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_004.jpg)
 	
 ### Step 4. pom.xml 에 Spring MVC를 위한 Maven Dependency 추가
 
 Maven Project로 변경하면 Project Root 경로에 pom.xml이 생성됨<br>
 pom.xml 을 열어서  "build" 항목 아래에 다음과 같이 dependency 설정 추가 
 
-![fig. 5](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_005.jpg)
+![fig. 5](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_005.jpg)
 
 `$WORKSPACE/pom.xml`
 
@@ -116,8 +116,8 @@ pom.xml 을 열어서  "build" 항목 아래에 다음과 같이 dependency 설�
 ### Step 5. Spring Configuration Bean 파일 생성
 
 (참고: 파일 생성 절차)
-![fig. 6](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_006.jpg)
-![fig. 7](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_007.jpg)
+![fig. 6](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_006.jpg)
+![fig. 7](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_007.jpg)
 
 
 `$WORKSPACE/WebContent/WEB-INF/naverlogintutorial-servlet.xml`
@@ -151,7 +151,7 @@ pom.xml 을 열어서  "build" 항목 아래에 다음과 같이 dependency 설�
 
 간단하게 네이버 로그인을 수행할 페이지와 Callback을 처리할 페이지를 설정
 
-![fig. 10](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_010.jpg)
+![fig. 10](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_010.jpg)
 
 `$WORKSPACE/WebContent/WEB-INF/web.xml`
 
@@ -182,7 +182,7 @@ pom.xml 을 열어서  "build" 항목 아래에 다음과 같이 dependency 설�
 
 `com.naver.naverlogintutorial.controller.NaverLoginTutorial.java`
 
-![fig. 11](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_011.jpg)
+![fig. 11](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_011.jpg)
 
 Spring Configuration 에서 명시한 Controller Package 아래에 Class를 하나 생성하고
 다음과 같이 Class를 작성하여준다.<br>
@@ -193,7 +193,7 @@ Spring Configuration 에서 명시한 Controller Package 아래에 Class를 하�
 > `<context:component-scan base-package="com.naver.naverlogintutorial.controller" />`
 
 
-![fig. 12](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_012.jpg)
+![fig. 12](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_012.jpg)
 
 ```
 package com.naver.naverlogintutorial.controller;
@@ -224,7 +224,7 @@ public class NaverLoginTutorial {
 
 테스트를 위하여 간단한 View파일을 작성<br>
 
-![fig. 13](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_013.jpg)
+![fig. 13](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_013.jpg)
 
 
 ```
@@ -250,27 +250,27 @@ View파일은 Controller에서 정의한 "message"를 간단하게 보여주는 
 
 Eclipse의 server 탭에서 New > Server
 
-![fig. 14](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_014.jpg)
+![fig. 14](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_014.jpg)
 
 Tomcat 설정 추가
 
-![fig. 15](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_015.jpg)
+![fig. 15](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_015.jpg)
 
 앞서 생성한 프로젝트를 선택하여 서버 설정으로 추가
 
-![fig. 17](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_017.jpg)
+![fig. 17](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_017.jpg)
 
 ### Step 10. Eclipse Server 구동
 
 Eclipse의 server 탭에서 새로생성된 server를 선택 후 Start
 
-![fig. 18](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_018.jpg)
+![fig. 18](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_018.jpg)
 
 브라우저를 띄워서 정상적으로 서버가 구동되는지 확인
 
 `http://localhost:8080/NaverLoginTutorial/login.jsp`
 
-![fig. 19](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_019.png)
+![fig. 19](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_019.png)
 
 ## 네이버 아이디로 로그인 적용
 
@@ -279,11 +279,11 @@ Eclipse의 server 탭에서 새로생성된 server를 선택 후 Start
 * 애플리케이션 등록
 	* 네이버 개발자 센터[링크]를 통해 Application 등록
 * 서버 설정에 맞게 애플리케이션 정보 수정
-	![fig. 20](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_020.png)
+	![fig. 20](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_020.png)
 * 권한 관리에서 네아로 권한 확인
-	![fig. 21](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_021.png)
+	![fig. 21](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_021.png)
 * 등록된 애플리케이션의 Client ID / Client Secret 정보 확인
-	![fig. 22](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_022.png)
+	![fig. 22](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_022.png)
 *  웹페이지 접근을 위한 hosts설정 (localhost에 서버를 띄워서 확인하는 경우) 
 
 	```
@@ -458,7 +458,7 @@ public class NaverLoginTutorial {
 }
 ```
 
-![fig. 23](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_023.png)
+![fig. 23](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_023.png)
 
 
 **login.jsp**
@@ -477,7 +477,7 @@ public class NaverLoginTutorial {
 </html>
 ```
 
-![fig. 24](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_024.png)
+![fig. 24](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_024.png)
 
 
 
@@ -549,7 +549,7 @@ Static Resource에 대한 접근을 허용하기 위하여 아래와 같이 설�
 </html>
 ```
 
-![fig. 25](https://oss.navercorp.com/chanhee-kim/documents/blob/feat/guideDraft/images/fig_025.png)
+![fig. 25](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_025.png)
 
 
 		

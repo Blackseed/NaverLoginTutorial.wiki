@@ -240,6 +240,7 @@ $WORKSPACE/WebContent/WEB-INF/jsp/callback.jsp
 View파일은 Controller에서 정의한 "message"를 간단하게 보여주는 역할
 
 ```
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <html>
 <head>
 <title>NaverLoginTest</title>
@@ -469,6 +470,7 @@ public class NaverLoginTutorial {
 **login.jsp**
 
 ```
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <html>
 <head>
 <title>NaverLoginTest</title>
@@ -538,6 +540,7 @@ Static Resource에 대한 접근을 허용하기 위하여 아래와 같이 설�
 **login.jsp**
 
 ```
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
 <head>
@@ -547,7 +550,7 @@ Static Resource에 대한 접근을 허용하기 위하여 아래와 같이 설�
 <br>
 <div style="text-align:center">
 	<a href="${url}">
-	<img src="<c:url value="/images/naverid_login_button.png" />" width="200" />
+	NaverIdLogin
 	</a>
 </div>
 </body>
@@ -703,6 +706,7 @@ Callback  처리과정에서 성공적으로 Access Token을 발급받았다면,
 **callback.jsp**
 
 ```
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <html>
 <head>
 <title>NaverLoginTest</title>

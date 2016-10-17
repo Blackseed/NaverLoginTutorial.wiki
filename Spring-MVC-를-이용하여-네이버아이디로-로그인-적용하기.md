@@ -10,8 +10,8 @@ Table of Contents
       * [Step 3. 프로젝트 속성을 Maven 프로젝트로 전환](#step-3-프로젝트-속성을-maven-프로젝트로-전환)
       * [Step 4. pom.xml 에 Spring MVC를 위한 Maven Dependency 추가](#step-4-pomxml-에-spring-mvc를-위한-maven-dependency-추가)
     * [프로젝트 설정](#프로젝트-설정)
-      * [Step 5. Spring Configuration Bean 파일 생성](#step-5-spring-configuration-bean-파일-생성)
-      * [Step 6. web.xml 설정](#step-6-webxml-설정)
+      * [Step 5. web.xml 설정](#step-5-webxml-설정)
+      * [Step 6. Spring Configuration Bean 파일 생성](#step-6-spring-configuration-bean-파일-생성)
       * [Step 7. 간단한 Controller Class 생성](#step-7-간단한-controller-class-생성)
       * [Step 8. 간단한 View 를 작성](#step-8-간단한-view-를-작성)
       * [Step 9. Eclipse Server 생성 및 설정](#step-9-eclipse-server-생성-및-설정)
@@ -20,7 +20,8 @@ Table of Contents
       * [Step 11. 네이버 아이디로 로그인 적용을 위한 사전 작업](#step-11-네이버-아이디로-로그인-적용을-위한-사전-작업)
       * [Step 12. OAuth2.0 Java OpenSource Library 설정](#step-12-oauth20-java-opensource-library-설정)
       * [Step 13. Scribe Library를 이용하여 네아로 인증 버튼 적용](#step-13-scribe-library를-이용하여-네아로-인증-버튼-적용)
-      * [Step 14. 네이버 아이디로 로그인 버튼 이미지 적용](#step-14-네이버-아이디로-로그인-버튼-이미지-적용)
+      * [Step 14. 네이버 아이디로 로그인 인증 결과를 처리할 Callback 페이지 생성](#Step-14-네이버-아이디로-로그인-인증-결과를-처리할-Callback-페이지-생성)
+      * [Step 15. Access Token을 이용하여 네이버 사용자 프로필 조회하기](#Step-15-Access-Token을-이용하여-네이버-사용자-프로필-조회하기)
 
 
 # Spring MVC 를 이용하여 네이버아이디로 로그인 적용하기
@@ -118,7 +119,38 @@ pom.xml 을 열어서  "build" 항목 아래에 다음과 같이 dependency 설�
 
 ## 프로젝트 설정
 
-### Step 5. Spring Configuration Bean 파일 생성
+### Step 5. web.xml 설정
+
+간단하게 네이버 로그인을 수행할 페이지와 Callback을 처리할 페이지를 설정
+
+![fig. 10](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_010.jpg)
+
+`$WORKSPACE/WebContent/WEB-INF/web.xml`
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://java.sun.com/xml/ns/javaee"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+	id="naverlogintutorial" version="3.0">
+
+	<display-name>naverlogintutorial</display-name>
+	<welcome-file-list>
+		<welcome-file>index.jsp</welcome-file>
+	</welcome-file-list>
+	<servlet>
+		<servlet-name>naverlogintutorial</servlet-name>
+		<servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>naverlogintutorial</servlet-name>
+		<url-pattern>/</url-pattern>
+	</servlet-mapping>
+</web-app>
+```
+
+### Step 6. Spring Configuration Bean 파일 생성
 
 (참고: 파일 생성 절차)
 ![fig. 6](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_006.jpg)
@@ -152,36 +184,7 @@ pom.xml 을 열어서  "build" 항목 아래에 다음과 같이 dependency 설�
 ```
 
 
-### Step 6. web.xml 설정
 
-간단하게 네이버 로그인을 수행할 페이지와 Callback을 처리할 페이지를 설정
-
-![fig. 10](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_010.jpg)
-
-`$WORKSPACE/WebContent/WEB-INF/web.xml`
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns="http://java.sun.com/xml/ns/javaee"
-	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
-	id="naverlogintutorial" version="3.0">
-
-	<display-name>naverlogintutorial</display-name>
-	<welcome-file-list>
-		<welcome-file>index.jsp</welcome-file>
-	</welcome-file-list>
-	<servlet>
-		<servlet-name>naverlogintutorial</servlet-name>
-		<servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
-		<load-on-startup>1</load-on-startup>
-	</servlet>
-	<servlet-mapping>
-		<servlet-name>naverlogintutorial</servlet-name>
-		<url-pattern>/</url-pattern>
-	</servlet-mapping>
-</web-app>
-```
 
 ### Step 7. 간단한 Controller Class 생성
 
@@ -372,8 +375,8 @@ import com.naver.naverlogintutorial.oauth.model.NaverLoginApi;
 
 public class NaverLoginBO {
 
-	private final static String CLIENT_ID = "PGmVe_L_1ijVtdum_zwf";
-	private final static String CLIENT_SECRET = "trbKMpvghv";
+	private final static String CLIENT_ID = "";
+	private final static String CLIENT_SECRET = "";
 	private final static String REDIRECT_URI = "http://127.0.0.1:8080/NaverLoginTutorial/callback";
 	
 	/* 네아로 인증  URL 생성  Method */
@@ -460,7 +463,6 @@ public class NaverLoginTutorial {
         /* 생성한 인증 URL을 View로 전달 */
         return new ModelAndView("login", "url", naverAuthUrl);
     }
-	...
 }
 ```
 
@@ -477,9 +479,7 @@ public class NaverLoginTutorial {
 </head>
 <body>
 <br>
-<div style="text-align:center">
-	<a href="${url}">네이버아이디로로그인 </a>
-</div>
+<div style="text-align:center"><a href="${url}">NaverIdLogin</a></div>
 </body>
 </html>
 ```
@@ -487,81 +487,8 @@ public class NaverLoginTutorial {
 ![fig. 24](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_024.png)
 
 
-
-### Step 14. 네이버 아이디로 로그인 버튼 이미지 적용 
-
-네이버 아이디로 로그인 버튼 이용가이드 (링크: https://developers.naver.com/docs/login/bi) 를 참고하여 로그인 버튼을 적용함<br>
-로그인 버튼 이용가이드의 버튼 이미지(png)를 다운로드 후 적절한 이미지를 선택하여 알맞은 이름으로 변경 <br>
-Eclipse의 아래의 경로에 폴더를 생성하여 이미지를 드래그앤 드롭 
-
-`$WORKSPACE/WebContent/WEB-INF/images/button.png`
-
-<br><br>
-Static Resource에 대한 접근을 허용하기 위하여 아래와 같이 설정 추가 
-
-**naverlogintutorial-servlet.xml**
 	
-`<mvc:resources mapping="/images/**" location="/WEB-INF/images/" />`
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-	xmlns:context="http://www.springframework.org/schema/context"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:mvc="http://www.springframework.org/schema/mvc"
-	xsi:schemaLocation="
-        http://www.springframework.org/schema/beans     
-        http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
-        http://www.springframework.org/schema/mvc 
-        http://www.springframework.org/schema/mvc/spring-mvc-3.2.xsd
-        http://www.springframework.org/schema/context 
-        http://www.springframework.org/schema/context/spring-context-3.2.xsd">
-   <context:component-scan base-package="com.naver.naverlogintutorial.controller" />
- 
-   <bean id="viewResolver" class="org.springframework.web.servlet.view.UrlBasedViewResolver">
-      <property name="viewClass" value="org.springframework.web.servlet.view.JstlView" />
-      <property name="prefix" value="/WEB-INF/jsp/" />
-      <property name="suffix" value=".jsp" />
-   </bean>
-   <mvc:resources mapping="/images/**" location="/WEB-INF/images/" />
-   <!-- Static Resource에 대한 접근 추가 -->
-   
-   <mvc:annotation-driven />
-   
-   <bean id="naverLoginBO" class="com.naver.naverlogintutorial.oauth.bo.NaverLoginBO" />
-   <!-- NaverLoginBO Class에 대한 Bean설정 추가 -->
-   
-</beans>
-```
-
-<br><br>
-로그인 페이지에서도 버튼 이미지를 노출할 수 있도록 View 변경
-
-**login.jsp**
-
-```
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<html>
-<head>
-<title>NaverLoginTest</title>
-</head>
-<body>
-<br>
-<div style="text-align:center">
-	<a href="${url}">
-	NaverIdLogin
-	</a>
-</div>
-</body>
-</html>
-```
-
-![fig. 25](https://github.com/Blackseed/NaverLoginTutorialImages/blob/master/fig_025.png)
-
-
-		
-### Step 15. 네이버 아이디로 로그인 인증 결과를 처리할 Callback 페이지 생성
+### Step 14. 네이버 아이디로 로그인 인증 결과를 처리할 Callback 페이지 생성
 
 NaverLoginTutorial Class의 callback method를 수정하여 "네이버 아이디로 로그인" 인증 결과 callback처리를 할수 있도록 함
 <br><br>
@@ -651,7 +578,7 @@ public class NaverLoginBO {
 
 callback page에서는 네아로 인증을 완료 한 후 전달받은 정보를 이용하여 access token을 발급 받음
 
-**NaverLoginTutorial.java**
+**NaverLoginTutorial.java 에 아래 내용을 추가합니다.**
 
 ```
 	@RequestMapping("/callback")
@@ -662,17 +589,19 @@ callback page에서는 네아로 인증을 완료 한 후 전달받은 정보를
     	}
 ```
 
-### Step 16. Access Token을 이용하여 네이버 사용자 프로필 조회하기 
+### Step 15. Access Token을 이용하여 네이버 사용자 프로필 조회하기 
 
 Callback  처리과정에서 성공적으로 Access Token을 발급받았다면, Access Token을 이용하여 네이버 사용자 프로필을 조회할 수 있다.
 
 
-**NaverLoginBO.java**
+**NaverLoginBO.java 에 아래 내용을 추가합니다.**
 
 ```
-	...
+	/* 프로필 조회 API URL */
 	private final static String PROFILE_API_URL = "https://openapi.naver.com/v1/nid/me";
-	...
+```
+
+```
 	/* Access Token을 이용하여 네이버 사용자 프로필 API를 호출 */
 	public String getUserProfile(OAuth2AccessToken oauthToken) throws IOException{
 
@@ -686,20 +615,19 @@ Callback  처리과정에서 성공적으로 Access Token을 발급받았다면,
 		Response response = request.send();
 		return response.getBody();
 	}
-	...
 
 ```
 
 프로필 API호출결과를 그대로 출력하도록 callback page 설정 
 
-**NaverLoginTutorial.java**
+**NaverLoginTutorial.java 에 아래 항목을 추가합니다.**
 
 ```
 	@RequestMapping("/callback")
 	public ModelAndView callback(@RequestParam String code, @RequestParam String state, HttpSession session) throws IOException {
 		OAuth2AccessToken oauthToken = naverLoginBO.getAccessToken(session, code, state);
 		String apiResult = naverLoginBO.getUserProfile(oauthToken);
-		return new ModelAndView("callback", apiResult);
+		return new ModelAndView("callback", "result", apiResult);
 	}
 ```
 
@@ -713,9 +641,7 @@ Callback  처리과정에서 성공적으로 Access Token을 발급받았다면,
 </head>
 <body>
     <br>
-    <div style="text-align:center">
-    API_RESULT : ${apiResult}
-	</div>
+    <div style="text-align:center">${result}</div>
 </body>
 </html>
 ```
